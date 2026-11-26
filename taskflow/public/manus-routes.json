@@ -1,0 +1,1 @@
+{"routes":[{"path":"/","title":"TaskFlow dashboard"},{"path":"/projects","title":"Projects"},{"path":"/tasks","title":"My tasks"},{"path":"/team","title":"Team members"},{"path":"/analytics","title":"Analytics"},{"path":"/settings","title":"Settings"},{"path":"/login","title":"Sign in"}]}

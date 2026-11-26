@@ -1,0 +1,3 @@
+const base=import.meta.env.VITE_API_URL||''; const token=()=>localStorage.getItem('taskflow_token');
+export async function api(path:string, options:RequestInit={}){const r=await fetch(base+'/api'+path,{...options,headers:{'Content-Type':'application/json',...(options.headers||{}),...(token()?{Authorization:'Bearer '+token()}:{})}}); const data=await r.json().catch(()=>({})); if(!r.ok) throw new Error(data.detail||'Something went wrong'); return data}
+export const get=(p:string)=>api(p); export const post=(p:string,b:any)=>api(p,{method:'POST',body:JSON.stringify(b)}); export const put=(p:string,b:any)=>api(p,{method:'PUT',body:JSON.stringify(b)}); export const del=(p:string)=>api(p,{method:'DELETE'});
